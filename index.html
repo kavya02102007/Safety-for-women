@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeHer — Women Safety Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1530;
+    --bg:#FAF7FB;
+    --bg-card:#FFFFFF;
+    --violet:#5B3A9E;
+    --violet-deep:#3A2470;
+    --violet-soft:#EFE7FB;
+    --coral:#E94B6B;
+    --coral-deep:#C12B4C;
+    --coral-soft:#FDE7EC;
+    --teal:#1E8F84;
+    --teal-soft:#E2F5F2;
+    --line:rgba(26,21,48,0.12);
+    --text:#3C3554;
+    --text-dim:#736C8C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  img,svg{display:block;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+  :focus-visible{outline:3px solid var(--violet);outline-offset:3px;}
+  h1,h2,h3{font-weight:800;letter-spacing:-0.01em;color:var(--ink);}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,247,251,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);}
+  .logo .mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(155deg,var(--violet),var(--coral));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem;
+  }
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{font-size:0.92rem;color:var(--text-dim);font-weight:600;transition:color .15s;}
+  .nav-links a:hover{color:var(--violet);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:0.92rem;font-weight:700;transition:transform .15s, box-shadow .15s;}
+  .btn-primary{background:var(--violet);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(91,58,158,0.55);}
+  .btn-sos{background:var(--coral);color:#fff;}
+  .btn-sos:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(233,75,107,0.55);}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:#fff;}
+  .btn-sm{padding:9px 16px;font-size:0.82rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:90px 0 70px;overflow:hidden;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:54px;align-items:center;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral-deep);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:'';width:16px;height:2px;background:var(--coral-deep);border-radius:2px;}
+  .hero h1{font-size:clamp(2.3rem,4.2vw,3.4rem);line-height:1.08;margin-bottom:20px;}
+  .hero h1 em{font-style:normal;color:var(--violet);}
+  .hero p.lede{font-size:1.08rem;color:var(--text-dim);max-width:460px;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .trust-row{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap;}
+  .trust-row .stat strong{display:block;font-size:1.3rem;color:var(--ink);}
+  .trust-row .stat span{font-size:0.78rem;color:var(--text-dim);}
+
+  /* phone mockup */
+  .phone{
+    position:relative;width:280px;margin:0 auto;
+    background:var(--ink);border-radius:36px;padding:14px;
+    box-shadow:0 30px 60px -25px rgba(26,21,48,0.5);
+  }
+  .phone-screen{
+    background:linear-gradient(180deg,var(--violet-deep),var(--violet));
+    border-radius:24px;padding:26px 20px;min-height:430px;
+    display:flex;flex-direction:column;align-items:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .phone-screen::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 70% 15%, rgba(255,255,255,0.12), transparent 55%);
+  }
+  .phone-time{font-family:'Space Mono',monospace;font-size:0.78rem;opacity:0.85;align-self:flex-start;}
+  .sos-ring{
+    margin-top:48px;width:140px;height:140px;border-radius:50%;
+    background:radial-gradient(circle, var(--coral) 0%, var(--coral-deep) 80%);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    box-shadow:0 0 0 0 rgba(233,75,107,0.6);
+    animation:pulse 2.2s infinite;
+    position:relative;z-index:1;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(233,75,107,0.55);}
+    70%{box-shadow:0 0 0 22px rgba(233,75,107,0);}
+    100%{box-shadow:0 0 0 0 rgba(233,75,107,0);}
+  }
+  .sos-ring strong{font-size:1.05rem;letter-spacing:0.04em;}
+  .sos-ring span{font-size:0.65rem;opacity:0.85;margin-top:2px;}
+  .phone-caption{margin-top:28px;font-size:0.8rem;text-align:center;opacity:0.9;line-height:1.5;position:relative;z-index:1;}
+
+  /* ---------- FEATURES ---------- */
+  .features{padding:70px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .features h2{font-size:1.85rem;margin-bottom:8px;text-align:center;}
+  .features p.sub{text-align:center;color:var(--text-dim);max-width:480px;margin:0 auto 46px;}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .feature-card{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;}
+  .feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;}
+  .feature-icon.coral{background:var(--coral-soft);color:var(--coral-deep);}
+  .feature-icon.violet{background:var(--violet-soft);color:var(--violet-deep);}
+  .feature-icon.teal{background:var(--teal-soft);color:var(--teal);}
+  .feature-card h3{font-size:1.08rem;margin-bottom:8px;}
+  .feature-card p{font-size:0.92rem;color:var(--text-dim);}
+
+  /* ---------- DEMO ---------- */
+  .demo{padding:80px 0 100px;}
+  .demo-head{max-width:560px;margin:0 auto 40px;text-align:center;}
+  .demo-head h2{font-size:1.85rem;margin-bottom:12px;}
+  .demo-head p{color:var(--text-dim);}
+
+  .app{background:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(26,21,48,0.5);}
+  .tabs{display:flex;gap:2px;background:rgba(255,255,255,0.06);padding:6px;overflow-x:auto;}
+  .tab{padding:11px 18px;border-radius:9px;color:rgba(255,255,255,0.6);font-size:0.86rem;font-weight:600;white-space:nowrap;transition:background .15s,color .15s;}
+  .tab:hover{color:#fff;}
+  .tab.active{background:var(--bg);color:var(--ink);}
+  .panel{background:var(--bg);padding:34px;min-height:480px;}
+  .panel-section{display:none;}
+  .panel-section.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  /* SOS panel */
+  .sos-panel{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;}
+  .sos-center{display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .sos-btn{
+    width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle, var(--coral) 0%, var(--coral-deep) 85%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.2rem;gap:4px;
+    box-shadow:0 0 0 0 rgba(233,75,107,0.5);
+    transition:transform .15s;
+  }
+  .sos-btn:hover{transform:scale(1.03);}
+  .sos-btn:active{transform:scale(0.97);}
+  .sos-btn.armed{animation:pulse 1.6s infinite;}
+  .sos-btn span{font-size:0.72rem;font-weight:600;opacity:0.9;}
+  .sos-hint{margin-top:18px;font-size:0.85rem;color:var(--text-dim);max-width:220px;}
+  .sos-log{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:300px;}
+  .sos-log h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-bottom:16px;font-family:'Space Mono',monospace;}
+  .log-entry{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.88rem;}
+  .log-entry:last-child{border-bottom:none;}
+  .log-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);margin-top:6px;flex-shrink:0;}
+  .log-dot.calm{background:var(--teal);}
+  .log-time{font-family:'Space Mono',monospace;font-size:0.74rem;color:var(--text-dim);white-space:nowrap;}
+  .reset-link{display:inline-block;margin-top:16px;font-size:0.8rem;font-weight:600;color:var(--violet);border-bottom:1.5px solid var(--violet);}
+
+  /* Route panel */
+  .route-form{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .route-form input{flex:1;min-width:160px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;font-size:0.92rem;font-family:inherit;}
+  .route-form input:focus{border-color:var(--violet);outline:none;}
+  .route-form button{background:var(--violet);color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;font-size:0.88rem;}
+  .route-options{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .route-card{background:var(--bg-card);border:1.5px solid var(--line);border-radius:14px;padding:22px;}
+  .route-card.recommended{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);}
+  .route-tag{font-family:'Space Mono',monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;padding:5px 10px;border-radius:14px;display:inline-block;margin-bottom:12px;}
+  .route-tag.safe{background:var(--teal-soft);color:var(--teal);}
+  .route-tag.fast{background:var(--violet-soft);color:var(--violet-deep);}
+  .route-card h4{font-size:1.05rem;margin-bottom:6px;}
+  .route-meta{display:flex;gap:18px;margin:14px 0;font-size:0.85rem;color:var(--text-dim);}
+  .route-meta strong{color:var(--ink);}
+  .route-notes{font-size:0.85rem;color:var(--text-dim);line-height:1.5;}
+  .route-map{height:8px;border-radius:6px;background:var(--violet-soft);margin:14px 0;overflow:hidden;position:relative;}
+  .route-map .fill{height:100%;border-radius:6px;}
+  .route-map .fill.safe{background:var(--teal);width:78%;}
+  .route-map .fill.fast{background:var(--coral);width:96%;}
+
+  /* Contacts panel */
+  .contacts-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+  .add-contact-form{display:flex;gap:10px;flex-wrap:wrap;}
+  .add-contact-form input{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;font-size:0.86rem;font-family:inherit;}
+  .add-contact-form button{background:var(--violet);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-size:0.84rem;}
+  .contact-list{display:flex;flex-direction:column;gap:12px;}
+  .contact-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;gap:14px;}
+  .contact-info{display:flex;align-items:center;gap:14px;}
+  .avatar{width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Mono',monospace;flex-shrink:0;font-size:0.85rem;}
+  .contact-info span{display:block;font-size:0.78rem;color:var(--text-dim);margin-top:2px;}
+  .contact-actions{display:flex;align-items:center;gap:10px;}
+  .priority-pill{font-family:'Space Mono',monospace;font-size:0.68rem;padding:5px 10px;border-radius:14px;background:var(--coral-soft);color:var(--coral-deep);text-transform:uppercase;}
+  .remove-btn{font-size:0.78rem;color:var(--text-dim);font-weight:600;}
+  .remove-btn:hover{color:var(--coral-deep);}
+  .empty-state{text-align:center;padding:40px 0;color:var(--text-dim);font-size:0.9rem;}
+
+  /* Profile panel */
+  .profile-grid{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;}
+  .profile-card{text-align:center;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:24px 16px;}
+  .profile-avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(155deg,var(--violet),var(--coral));color:#fff;font-weight:700;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Space Mono',monospace;}
+  .profile-card h3{font-size:1.05rem;margin-bottom:4px;}
+  .profile-card p{font-size:0.8rem;color:var(--text-dim);}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:12px;}
+  .toggle-row div strong{display:block;font-size:0.92rem;}
+  .toggle-row div span{font-size:0.8rem;color:var(--text-dim);}
+  .switch{position:relative;width:46px;height:26px;border-radius:14px;background:var(--line);flex-shrink:0;transition:background .2s;}
+  .switch.on{background:var(--violet);}
+  .switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;}
+  .switch.on::after{left:23px;}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer p{font-size:0.82rem;color:var(--text-dim);}
+
+  @media (max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .sos-panel{grid-template-columns:1fr;}
+    .route-options{grid-template-columns:1fr;}
+    .profile-grid{grid-template-columns:1fr;}
+    .phone{order:-1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="mark">⛨</span>SafeHer</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#demo" onclick="showTab('sos')">Try it</a>
+      <a href="#demo" onclick="showTab('profile')">Settings</a>
+    </div>
+    <button class="btn btn-sos btn-sm" onclick="document.querySelector('#demo').scrollIntoView();showTab('sos')">Try SOS demo</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Built for everyday safety</div>
+      <h1>Your safety net,<br><em>always</em> within reach.</h1>
+      <p class="lede">One tap sends your live location to people you trust. One search finds the route that keeps you safest — not just the fastest one.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-sos" href="#demo" onclick="showTab('sos')">Try emergency alert</a>
+        <a class="btn btn-ghost" href="#features">Explore features</a>
+      </div>
+      <div class="trust-row">
+        <div class="stat"><strong>3 taps</strong><span>to alert your circle</span></div>
+        <div class="stat"><strong>24/7</strong><span>location sharing</span></div>
+        <div class="stat"><strong>Unlimited</strong><span>trusted contacts</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-time mono">9:41</div>
+          <div class="sos-ring">
+            <strong>HOLD</strong>
+            <span>FOR SOS</span>
+          </div>
+          <div class="phone-caption">Holding this button for 3 seconds shares your live location with your trusted contacts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2>Three ways SafeHer looks out for you</h2>
+    <p class="sub">Designed around the moments that actually matter — before, during, and after a walk home.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon coral">⛨</div>
+        <h3>Emergency alert</h3>
+        <p>One press sends your live location, a timestamp, and an alert message to every trusted contact you've added — instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon violet">🛣️</div>
+        <h3>Safe route suggestions</h3>
+        <p>Routes are scored on lighting, foot traffic, and recent reports — not just speed — so you can choose what feels right.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon teal">👥</div>
+        <h3>Trusted contact notifications</h3>
+        <p>Keep a circle of people who get notified automatically when you start a walk, run late, or trigger an alert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2>Try the companion app</h2>
+      <p>A working preview of the three core tools — tap around and see how each one responds.</p>
+    </div>
+
+    <div class="app">
+      <div class="tabs">
+        <button class="tab active" data-tab="sos" onclick="showTab('sos')">Emergency alert</button>
+        <button class="tab" data-tab="route" onclick="showTab('route')">Safe route</button>
+        <button class="tab" data-tab="contacts" onclick="showTab('contacts')">Trusted contacts</button>
+        <button class="tab" data-tab="profile" onclick="showTab('profile')">Settings</button>
+      </div>
+
+      <div class="panel">
+
+        <!-- SOS -->
+        <div class="panel-section active" id="panel-sos">
+          <div class="sos-panel">
+            <div class="sos-center">
+              <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+                <span>TAP FOR</span>
+                SOS
+              </button>
+              <p class="sos-hint" id="sosHint">Sends your live location and an alert to all trusted contacts marked as priority.</p>
+            </div>
+            <div class="sos-log">
+              <h4>Activity log</h4>
+              <div id="logList"></div>
+              <a class="reset-link" onclick="resetLog()">Reset log</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUTE -->
+        <div class="panel-section" id="panel-route">
+          <div class="route-form">
+            <input type="text" id="fromInput" placeholder="From — e.g. Office, 5th Ave" value="Office, 5th Ave">
+            <input type="text" id="toInput" placeholder="To — e.g. Home, Maple St" value="Home, Maple St">
+            <button onclick="findRoutes()">Find routes</button>
+          </div>
+          <div class="route-options" id="routeOptions"></div>
+        </div>
+
+        <!-- CONTACTS -->
+        <div class="panel-section" id="panel-contacts">
+          <div class="contacts-head">
+            <div class="add-contact-form">
+              <input type="text" id="contactName" placeholder="Name">
+              <input type="tel" id="contactPhone" placeholder="Phone number">
+              <button onclick="addContact()">Add contact</button>
+            </div>
+          </div>
+          <div class="contact-list" id="contactList"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="panel-section" id="panel-profile">
+          <div class="profile-grid">
+            <div class="profile-card">
+              <div class="profile-avatar">AK</div>
+              <h3>Aisha K.</h3>
+              <p>Member since 2025</p>
+            </div>
+            <div>
+              <div class="toggle-row">
+                <div><strong>Live location sharing</strong><span>Trusted contacts can see your location during an active alert</span></div>
+                <div class="switch on" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Walk timer check-ins</strong><span>Notify contacts if you don't check in by your ETA</span></div>
+                <div class="switch on" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Silent alert mode</strong><span>Trigger SOS without sound or screen change</span></div>
+                <div class="switch" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Route safety scoring</strong><span>Factor in lighting and foot traffic when suggesting routes</span></div>
+                <div class="switch on" onclick="this.classList.toggle('on')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="mark">⛨</span>SafeHer</div>
+    <p>Demo preview · not a substitute for emergency services. Always call local emergency numbers in a real crisis.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- TABS ----------
+  function showTab(name){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    document.querySelectorAll('.panel-section').forEach(p=>p.classList.toggle('active', p.id==='panel-'+name));
+  }
+
+  // ---------- SOS ----------
+  let sosLog = [
+    {time:'Yesterday · 8:42 PM', text:'Walk timer started — ETA 9:10 PM', calm:true},
+    {time:'Yesterday · 9:08 PM', text:'Checked in safely. Timer cleared.', calm:true},
+  ];
+  function renderLog(){
+    const list = document.getElementById('logList');
+    if(sosLog.length === 0){
+      list.innerHTML = '<div class="empty-state">No activity yet.</div>';
+      return;
+    }
+    list.innerHTML = sosLog.slice().reverse().map(e => `
+      <div class="log-entry">
+        <div class="log-dot ${e.calm?'calm':''}"></div>
+        <div>
+          <div class="log-time">${e.time}</div>
+          <div>${e.text}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  function triggerSOS(){
+    const btn = document.getElementById('sosBtn');
+    const hint = document.getElementById('sosHint');
+    btn.classList.add('armed');
+    hint.textContent = 'Sending your live location to 2 priority contacts…';
+    setTimeout(()=>{
+      btn.classList.remove('armed');
+      hint.textContent = 'Alert sent. Maya R. and Sam K. were notified with your live location.';
+      sosLog.push({time:'Just now', text:'SOS triggered — location sent to Maya R. and Sam K.', calm:false});
+      renderLog();
+    }, 1400);
+  }
+  function resetLog(){
+    sosLog = [];
+    document.getElementById('sosHint').textContent = 'Sends your live location and an alert to all trusted contacts marked as priority.';
+    renderLog();
+  }
+  renderLog();
+
+  // ---------- ROUTE ----------
+  function findRoutes(){
+    const from = document.getElementById('fromInput').value || 'Start';
+    const to = document.getElementById('toInput').value || 'Destination';
+    const opts = document.getElementById('routeOptions');
+    opts.innerHTML = `
+      <div class="route-card recommended">
+        <span class="route-tag safe">Recommended · Safer</span>
+        <h4>Via Maple Ave &amp; 3rd St</h4>
+        <div class="route-map"><div class="fill safe"></div></div>
+        <div class="route-meta"><span><strong>22 min</strong> walk</span><span>Well-lit · busy sidewalks</span></div>
+        <p class="route-notes">Stays on main roads with streetlights and open storefronts the whole way. 4 min longer than the fastest route.</p>
+      </div>
+      <div class="route-card">
+        <span class="route-tag fast">Fastest</span>
+        <h4>Via Birch Alley shortcut</h4>
+        <div class="route-map"><div class="fill fast"></div></div>
+        <div class="route-meta"><span><strong>18 min</strong> walk</span><span>Quieter · less lighting</span></div>
+        <p class="route-notes">Cuts through a residential alley with limited lighting after 8pm and fewer people around at night.</p>
+      </div>
+    `;
+  }
+  findRoutes();
+
+  // ---------- CONTACTS ----------
+  let contacts = [
+    {name:'Maya R.', phone:'(512) 555-0142', priority:true},
+    {name:'Sam K.', phone:'(503) 555-0198', priority:true},
+    {name:'Dad', phone:'(617) 555-0119', priority:false},
+  ];
+  const avatarColors = ['#5B3A9E','#E94B6B','#1E8F84','#C12B4C','#3A2470'];
+  function initials(name){
+    return name.split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase();
+  }
+  function renderContacts(){
+    const list = document.getElementById('contactList');
+    if(contacts.length === 0){
+      list.innerHTML = '<div class="empty-state">No trusted contacts yet — add someone above.</div>';
+      return;
+    }
+    list.innerHTML = contacts.map((c,i) => `
+      <div class="contact-row">
+        <div class="contact-info">
+          <div class="avatar" style="background:${avatarColors[i % avatarColors.length]}">${initials(c.name)}</div>
+          <div>${c.name}<span>${c.phone}</span></div>
+        </div>
+        <div class="contact-actions">
+          ${c.priority ? '<span class="priority-pill">Priority</span>' : ''}
+          <button class="remove-btn" onclick="removeContact(${i})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  function addContact(){
+    const nameInput = document.getElementById('contactName');
+    const phoneInput = document.getElementById('contactPhone');
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    if(!name || !phone) return;
+    contacts.push({name, phone, priority:false});
+    nameInput.value = '';
+    phoneInput.value = '';
+    renderContacts();
+  }
+  function removeContact(i){
+    contacts.splice(i,1);
+    renderContacts();
+  }
+  renderContacts();
+</script>
+
+</body>
+</html>
